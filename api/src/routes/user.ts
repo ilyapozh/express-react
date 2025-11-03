@@ -16,9 +16,6 @@ const UpdateUserSchema = z
 type UpdateUser = z.infer<typeof UpdateUserSchema>;
 
 router.put("/users/:id", async (req, res, next) => {
-  console.log("Request params", req.params);
-  console.log("-------");
-  console.log("-------");
   try {
     const payload: UpdateUser = UpdateUserSchema.parse(req.body); // whitelisted
     const user = await User.findByIdAndUpdate(req.params.id, payload, {
